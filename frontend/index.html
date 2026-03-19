@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdAttention - Visual Ad Audit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">&#9678;</span>
+            <h1>AdAttention</h1>
+        </div>
+        <p class="tagline">Visual attention heatmap audit for advertising creatives</p>
+    </header>
+
+    <main>
+        <!-- Upload Section -->
+        <section id="upload-section" class="upload-area">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <span class="upload-icon">&#8686;</span>
+                    <p>Drag an ad image here</p>
+                    <p class="sub">or</p>
+                    <label class="upload-btn">
+                        Select file
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </label>
+                    <p class="hint">PNG, JPG, WebP — max 20MB</p>
+                </div>
+            </div>
+
+            <!-- Mode Selection -->
+            <div class="mode-selector">
+                <h3>Analysis Mode</h3>
+                <div class="mode-options">
+                    <label class="mode-option selected" data-mode="auto">
+                        <input type="radio" name="mode" value="auto" checked>
+                        <span class="mode-label">Auto</span>
+                        <span class="mode-desc">Uses ML if available</span>
+                    </label>
+                    <label class="mode-option" data-mode="ml">
+                        <input type="radio" name="mode" value="ml">
+                        <span class="mode-label">Eye-Tracking (ML)</span>
+                        <span class="mode-desc">TranSalNet neural model</span>
+                    </label>
+                    <label class="mode-option" data-mode="feature">
+                        <input type="radio" name="mode" value="feature">
+                        <span class="mode-label">Feature Analysis</span>
+                        <span class="mode-desc">Text, faces, contrast, objects</span>
+                    </label>
+                    <label class="mode-option" data-mode="both">
+                        <input type="radio" name="mode" value="both">
+                        <span class="mode-label">Dual (Both)</span>
+                        <span class="mode-desc">Compare ML vs Feature + gap analysis</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <section id="loading-section" class="hidden">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p>Analyzing ad...</p>
+                <p class="sub">Computing visual attention map</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden">
+            <div class="results-header">
+                <h2>Analysis Results</h2>
+                <div class="results-header-actions">
+                    <span id="mode-badge" class="mode-badge"></span>
+                    <button id="new-analysis-btn" class="btn-secondary">New analysis</button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div id="tab-nav" class="tab-nav hidden">
+                <button class="tab-btn active" data-tab="ml">Eye-Tracking (ML)</button>
+                <button class="tab-btn" data-tab="annotated">Annotated %</button>
+                <button class="tab-btn" data-tab="feature">Feature Analysis</button>
+                <button class="tab-btn" data-tab="gap">Gap Analysis</button>
+            </div>
+
+            <!-- Image Comparison -->
+            <div class="comparison">
+                <div class="image-panel">
+                    <h3>Original</h3>
+                    <img id="original-img" alt="Original image">
+                </div>
+                <div class="image-panel">
+                    <h3 id="heatmap-title">Attention Heatmap</h3>
+                    <img id="heatmap-img" alt="Attention heatmap">
+                </div>
+            </div>
+
+            <!-- Heatmap with Legend -->
+            <div class="legend-panel">
+                <h3>Heatmap with Legend</h3>
+                <img id="legend-img" alt="Heatmap with color legend">
+            </div>
+
+            <!-- AI Analysis -->
+            <div id="analysis-panel" class="analysis-panel hidden">
+                <h3>Qualitative Analysis (AI)</h3>
+
+                <div id="score-display" class="score-display hidden">
+                    <div class="score-circle">
+                        <span id="score-value">--</span>
+                    </div>
+                    <p>Attention Score</p>
+                </div>
+
+                <div id="analysis-content" class="analysis-content"></div>
+            </div>
+
+            <div id="no-api-notice" class="notice hidden">
+                <p><strong>Qualitative analysis unavailable.</strong></p>
+                <p id="no-api-message"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>AdAttention &mdash; Visual audit tool for advertising creatives</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

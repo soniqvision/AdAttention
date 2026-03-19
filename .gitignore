@@ -1,0 +1,31 @@
+# Python
+venv*/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Model weights (large files - download separately)
+backend/models/transalnet/pretrained_models/*.pth
+
+# Environment
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+test_ad.png
+
+# Claude
+.claude/
